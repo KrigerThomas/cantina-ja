@@ -1,6 +1,6 @@
 # Cantina Já
 
-Aplicação web para pedir em uma cantina de faculdade e retirar no intervalo, sem pegar fila. A pessoa monta o pedido, escolhe o horário de retirada, paga com um Pix de teste e acompanha a situação do pedido.
+Aplicação web para pedir em uma cantina de faculdade e retirar no intervalo. A pessoa monta o pedido, escolhe o horário de retirada, paga com um Pix de teste e acompanha a situação do pedido.
 
 Foi feita para o desafio técnico de Estágio Full Stack do Juntos Se Faz. Nenhum pagamento é real.
 
@@ -67,28 +67,26 @@ tests/           testes da API e da integração
 
 O banco tem quatro tabelas: `product`, `orders`, `order_item` e `payment`. Os valores são guardados em centavos. O item do pedido guarda uma cópia do nome e do preço, então mudar o cardápio não altera pedidos antigos.
 
-## Gateway e fluxo de pagamento
+## Pagamento
 
-O gateway escolhido foi o do Juntos Se Faz, em staging. A integração segue a documentação pública: `POST /payments` para criar o Pix e `POST /payments/{id}/approve`, `/cancel` e `/refund` para mudar o estado.
+Usei o gateway do Juntos Se Faz (staging). O front-end nunca fala com ele direto:
 
-**Situação da integração:** ela foi testada com respostas simuladas no formato da documentação. Ainda não foi executada contra o staging real, porque isso exige criar uma conta e ativar um token. Por isso o projeto vem com um simulador local, que é o padrão e permite avaliar o fluxo inteiro sem conta. Para usar o staging, defina `PAYMENT_GATEWAY=juntosefaz` e `JUNTOSEFAZ_TOKEN` no `.env`.
+1. O front-end manda o pedido para `POST /api/orders`. O back-end valida, calcula o total com os preços do banco e salva.
+2. O front-end chama `POST /api/orders/{id}/payment` e o back-end cria o Pix com `POST /payments` no gateway.
+3. "Simular pagamento" chama `/payment/approve` e o pedido passa para pago. Também dá para cancelar um Pix pendente ou estornar um pago.
 
-1. O front-end envia o nome, o horário e os itens para `POST /api/orders`.
-2. O back-end valida os dados, calcula o total com os preços do banco e salva o pedido.
-3. O front-end chama `POST /api/orders/{id}/payment`, e o back-end cria o Pix no gateway.
-4. O botão "Simular pagamento" chama `/payment/approve`, e o pedido passa para pago.
-5. Um pagamento pendente pode ser cancelado e um aprovado pode ser estornado.
+O staging não guarda estado e aceita qualquer ação, então quem decide se a mudança é válida é o back-end (HTTP 409 quando não é). Se o gateway cair, a API responde 502 e o pedido continua aberto para tentar de novo.
 
-O staging não guarda estado e aceita qualquer ação. Por isso é o back-end que controla quais mudanças são permitidas, e uma mudança inválida recebe HTTP 409. Se o gateway falhar, a API responde 502 e o pedido continua aberto para uma nova tentativa.
+A integração foi testada com respostas simuladas no formato da documentação, ainda sem um token real. Por padrão o projeto usa um simulador local, que não precisa de conta. Para usar o staging, coloque no `.env`:
 
-## Segurança
+```
+PAYMENT_GATEWAY=juntosefaz
+JUNTOSEFAZ_TOKEN=seu_token
+```
 
-- O token do gateway fica só no back-end e nunca vai para o navegador.
-- O preço enviado pelo navegador é ignorado.
-- Os pedidos usam UUID, então não dá para achar o de outra pessoa trocando um número na URL.
-- Os dados são validados no front-end e de novo no back-end.
+## Limitações
 
-Limites desta versão: não há login, então quem tem o link de um pedido consegue alterá-lo. O endpoint que simula a aprovação só faz sentido em ambiente de testes. Em produção, a confirmação viria de um webhook assinado pelo gateway.
+Não tem login: o pedido é acessado por um UUID, e quem tiver esse UUID consegue alterá-lo. A aprovação manual do Pix só existe porque é um ambiente de testes. Em produção isso viria de um webhook assinado pelo gateway.
 
 ## Testes
 
@@ -100,7 +98,4 @@ No Linux ou macOS, use `.venv/bin/python -m pytest`.
 
 ## Uso de inteligência artificial
 
-- **Ferramenta:** Claude, da Anthropic, pelo Claude Code.
-- **Onde foi usada:** a IA escreveu a primeira versão do código, da interface, dos testes e deste README, a partir do enunciado do desafio.
-- **Como foi conduzido:** o autor definiu o que devia ser entregue e os limites do projeto, como não depender de conta no gateway nem expor credenciais.
-- **Como o código foi validado e testado:** com testes automatizados em pytest, que rodam a cada push, e com uma execução do fluxo completo em um navegador (pedido, pagamento, estorno, histórico e Swagger). Essa verificação também foi feita com a IA.
+Usei o Claude (Claude Code) para escrever o código, os testes e a documentação a partir do enunciado. A validação foi feita com os testes do pytest e rodando o fluxo completo no navegador, também com o Claude.

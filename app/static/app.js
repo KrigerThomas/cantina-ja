@@ -204,14 +204,14 @@ function updateOrder(order) {
 function showForm() {
   $("order-form").hidden = false;
   $("order-view").hidden = true;
-  $("ticket-title").textContent = "Seu pedido";
+  $("ticket-title").textContent = "Comanda";
   showAlert();
 }
 
 function showOrder(order) {
   $("order-form").hidden = true;
   $("order-view").hidden = false;
-  $("ticket-title").textContent = `Pedido ${order.id.slice(0, 8)}`;
+  $("ticket-title").textContent = `Comanda ${order.id.slice(0, 8)}`;
   $("order-status").textContent = STATUS[order.status];
   $("order-info").textContent = `${order.customer_name}, retirada às ${order.pickup_time}`;
   $("order-total").textContent = money(order.total_cents);

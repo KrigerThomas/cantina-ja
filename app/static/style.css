@@ -5,6 +5,7 @@
   --muted: #56635e;
   --line: #cfd8d4;
   --soft: #eef3f1;
+  --paper: #fff9e3;
   --red: #b3261e;
 }
 
@@ -47,14 +48,14 @@ main {
   padding: 36px clamp(16px, 4vw, 48px) 64px;
 }
 
-.menu h3 { margin: 28px 0 4px; color: var(--green); font-size: 1.05rem; }
+.menu h3 { margin: 28px 0 6px; padding-bottom: 4px; border-bottom: 3px solid var(--green); color: var(--green); font-size: 1.15rem; }
+.product + .product { border-top: 1px dotted #82908b; }
 .product {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 4px 18px;
   align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
 }
 .product strong { display: block; }
 .product small { color: var(--muted); font-size: .9rem; }
@@ -81,9 +82,16 @@ button:disabled { opacity: .55; cursor: default; }
   position: sticky;
   top: 20px;
   padding: 22px;
-  border-radius: 8px;
-  background: var(--soft);
+  background: var(--paper);
+  border-top: 6px solid var(--green);
+  /* borda serrilhada, como uma comanda destacada do bloco */
+  --teeth: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  -webkit-mask: var(--teeth);
+  mask: var(--teeth);
+  padding-bottom: 34px;
 }
+.ticket .lines, .ticket .total, #order-info { font-family: ui-monospace, Consolas, monospace; }
+.ticket .lines, .ticket .total { font-size: .95rem; }
 .ticket label { display: block; margin-top: 16px; font-weight: 600; }
 input, select, textarea {
   width: 100%;
