@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantina Já</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Cantina Já</a>
+    <nav>
+      <a href="#history-title">Meus pedidos</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+
+  <p class="notice">Ambiente de testes. Nenhum pagamento é real.</p>
+
+  <main>
+    <section class="menu" aria-labelledby="menu-title">
+      <h1 id="menu-title">Peça agora e retire no intervalo</h1>
+      <div id="menu"><p>Carregando o cardápio...</p></div>
+    </section>
+
+    <aside class="ticket" aria-labelledby="ticket-title">
+      <h2 id="ticket-title" tabindex="-1">Seu pedido</h2>
+      <p id="alert" class="alert" role="alert" hidden></p>
+
+      <form id="order-form" novalidate>
+        <ul id="cart" class="lines"></ul>
+        <p id="cart-empty">Escolha um item do cardápio para começar.</p>
+        <p class="error" id="items-error"></p>
+
+        <label for="customer-name">Nome para retirada</label>
+        <input id="customer-name" maxlength="80" autocomplete="name" aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+
+        <label for="pickup-time">Horário de retirada</label>
+        <select id="pickup-time" aria-describedby="time-error"></select>
+        <p class="error" id="time-error"></p>
+
+        <p class="total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></p>
+        <button class="primary" id="submit">Ir para o pagamento</button>
+      </form>
+
+      <div id="order-view" hidden>
+        <p id="order-status" class="status" role="status"></p>
+        <p id="order-info"></p>
+        <ul id="order-items" class="lines"></ul>
+        <p class="total"><span>Total</span><strong id="order-total"></strong></p>
+        <div id="pix" hidden>
+          <label for="pix-code">Código Pix simulado</label>
+          <textarea id="pix-code" rows="3" readonly></textarea>
+        </div>
+        <div id="actions" class="actions"></div>
+      </div>
+    </aside>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">Meus pedidos</h2>
+        <label for="filter">Mostrar</label>
+        <select id="filter">
+          <option value="">Todos</option>
+          <option value="awaiting_payment">Aguardando pagamento</option>
+          <option value="paid">Pagos</option>
+          <option value="cancelled">Cancelados</option>
+          <option value="refunded">Estornados</option>
+        </select>
+      </div>
+      <ul id="history"></ul>
+      <p id="history-empty">Nenhum pedido para mostrar.</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
