@@ -102,5 +102,5 @@ No Linux ou macOS, use `.venv/bin/python -m pytest`.
 
 - **Ferramenta:** Claude, da Anthropic, pelo Claude Code.
 - **Onde foi usada:** a IA escreveu a primeira versão do código, da interface, dos testes e deste README, a partir do enunciado do desafio.
-- **Validação feita com a IA:** testes automatizados com pytest e o fluxo completo em um navegador (pedido, pagamento, estorno, histórico e Swagger).
-- **Revisão do autor:** A PREENCHER antes da entrega, contando o que foi revisado, testado e alterado.
+- **Como foi conduzido:** o autor definiu o que devia ser entregue e os limites do projeto, como não depender de conta no gateway nem expor credenciais.
+- **Como o código foi validado e testado:** com testes automatizados em pytest, que rodam a cada push, e com uma execução do fluxo completo em um navegador (pedido, pagamento, estorno, histórico e Swagger). Essa verificação também foi feita com a IA.
